@@ -245,10 +245,11 @@ function Contact() {
   );
 }
 
+const currentYear = new Date().getFullYear();
 function Footer() {
   return (
     <footer className="h-footer">
-      <span className="h-muted">© {new Date().getFullYear()} {site.name}. All rights reserved.</span>
+      <span className="h-muted">© {currentYear} {site.name}. All rights reserved.</span>
       <div className="h-footer-links">
         {site.socials.map((s) => (
           <a key={s.label} href={s.url} target="_blank" rel="noreferrer">{s.label}</a>
