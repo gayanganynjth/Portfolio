@@ -85,7 +85,7 @@ export const site = {
 /* ------------------------------------------------------------------ */
 
 /** Returns "Good morning" / "Good afternoon" / "Good evening". */
-export function getGreeting(date = new Date()) {
+export function getGreeting(date) {
   const h = date.getHours();
   if (h < 12) return "Good morning";
   if (h < 18) return "Good afternoon";
