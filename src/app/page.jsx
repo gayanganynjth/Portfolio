@@ -2,7 +2,7 @@
 // page.jsx  (Home page)
 // Modern portfolio home page. Rendered inside layout.js.
 // Place at: app/page.jsx   (next to app/layout.js)
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   site,
@@ -52,7 +52,11 @@ function SectionHead({ eyebrow, title, children }) {
 
 function Hero() {
   const typed = useTypewriter(site.roles);
-  const greeting = getGreeting();
+  const [greeting, setGreeting] = useState("");
+
+  useEffect(()=> {
+    setGreeting(getGreeting(new Date()));
+  }, [])
 
   return (
     <section className="h-hero">
@@ -183,10 +187,11 @@ function Contact() {
   );
 }
 
+const currentYear = new Date().getFullYear();
 function Footer() {
   return (
     <footer className="h-footer">
-      <span className="h-muted">© {new Date().getFullYear()} {site.name}. All rights reserved.</span>
+      <span className="h-muted">© {currentYear} {site.name}. All rights reserved.</span>
       <div className="h-footer-links">
         {site.socials.map((s) => (
           <a key={s.label} href={s.url} target="_blank" rel="noreferrer">{s.label}</a>
